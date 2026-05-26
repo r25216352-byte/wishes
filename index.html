@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Magical Eid Experience</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+
+body{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    overflow:hidden;
+}
+
+/* Background */
+.bg-magic{
+    background:
+    radial-gradient(circle at top left,#ff008055,transparent 30%),
+    radial-gradient(circle at bottom right,#7c3aed55,transparent 30%),
+    linear-gradient(135deg,#050510,#0d0e29,#1e113a);
+}
+
+/* Glass */
+.glass{
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+/* Glow Button */
+.glow-btn{
+    box-shadow:0 0 20px rgba(255,0,120,0.3);
+    transition:0.4s;
+}
+
+.glow-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 0 35px rgba(255,0,120,0.6);
+}
+
+/* Steps */
+.step{
+    display:none;
+    animation:fade 1s ease;
+}
+
+.active{
+    display:flex;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Glitter */
+.glitter{
+    position:absolute;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:white;
+    box-shadow:
+    0 0 10px white,
+    0 0 20px gold,
+    0 0 40px pink;
+    animation:sparkle 4s infinite ease-in-out;
+}
+
+.glitter:nth-child(1){
+    top:20%;
+    left:15%;
+}
+
+.glitter:nth-child(2){
+    top:40%;
+    right:20%;
+}
+
+.glitter:nth-child(3){
+    bottom:20%;
+    left:30%;
+}
+
+.glitter:nth-child(4){
+    bottom:15%;
+    right:25%;
+}
+
+.glitter:nth-child(5){
+    top:10%;
+    right:40%;
+}
+
+@keyframes sparkle{
+    0%,100%{
+        transform:scale(0.5);
+        opacity:0.2;
+    }
+    50%{
+        transform:scale(1.5);
+        opacity:1;
+    }
+}
+
+/* Shine */
+.shine{
+    background:linear-gradient(
+        90deg,
+        #fff,
+        #ffd700,
+        #ff7ad9,
+        #fff
+    );
+    background-size:300%;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:shine 6s linear infinite;
+}
+
+@keyframes shine{
+    0%{
+        background-position:0%;
+    }
+    100%{
+        background-position:300%;
+    }
+}
+
+</style>
+</head>
+
+<body class="bg-magic text-white min-h-screen flex items-center justify-center px-4">
+
+<!-- MUSIC -->
+<audio id="bg-music" autoplay loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="w-full max-w-4xl glass rounded-3xl p-8 relative overflow-hidden">
+
+<!-- STEP 1 -->
+<div id="step1" class="step active flex-col items-center text-center">
+
+<h1 class="text-5xl md:text-6xl font-bold mb-6 shine" style="font-family:'Playfair Display',serif;">
+Eid Mubarak
+</h1>
+
+<p class="text-slate-300 max-w-lg mb-8">
+Enter your beautiful name to begin the magical Eid experience ❤
+</p>
+
+<input
+id="username"
+type="text"
+placeholder="Enter your name..."
+class="w-full max-w-md px-5 py-4 rounded-2xl bg-slate-900/70 border border-slate-700 outline-none text-white mb-6"
+/>
+
+<button
+onclick="nextStep(2)"
+class="glow-btn px-8 py-4 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-600 font-bold text-lg">
+Let's Begin ❤
+</button>
+
+</div>
+
+<!-- STEP 2 -->
+<div id="step2" class="step flex-col items-center text-center">
+
+<h2 class="text-4xl font-bold mb-6 shine">
+Welcome <span id="display-name"></span>
+</h2>
+
+<p class="text-slate-300 max-w-xl mb-8">
+Allah kre aaap ki ye Eid bhut saari khushiyaa laaye aur Allah aap ki Qurbani qubool farmaayee Aaameen🌙❤
+</p>
+
+<button
+onclick="nextStep(3)"
+class="glow-btn px-8 py-4 rounded-2xl bg-gradient-to-r from-rose-500 to-indigo-600 font-bold text-lg">
+Continue 💖
+</button>
+
+</div>
+
+<!-- STEP 3 -->
+<div id="step3" class="step flex-col items-center justify-center text-center min-h-[500px] relative overflow-hidden">
+
+<!-- Glitter -->
+<div class="glitter"></div>
+<div class="glitter"></div>
+<div class="glitter"></div>
+<div class="glitter"></div>
+<div class="glitter"></div>
+
+<h2
+id="typewriter"
+class="text-4xl md:text-6xl font-extrabold leading-relaxed shine"
+style="font-family:'Playfair Display',serif;">
+</h2>
+
+<p class="mt-10 text-slate-300 italic animate-pulse text-lg">
+❤ Eid ul Azha bhut bhut mubarak ho ❤
+</p>
+
+<button
+onclick="nextStep(4)"
+class="mt-10 glow-btn px-8 py-4 rounded-2xl bg-gradient-to-r from-yellow-500 to-pink-500 font-bold text-lg">
+Final Surprise 🎉
+</button>
+
+</div>
+
+<!-- STEP 4 -->
+<div id="step4" class="step flex-col items-center text-center">
+
+<h2 class="text-5xl md:text-7xl font-bold mb-6 shine">
+Eid Mubarak ❤
+</h2>
+
+<p class="text-slate-300 text-lg max-w-2xl leading-relaxed mb-10">
+Wishing you endless happiness, beautiful moments, success, peace, and lots of smiles this Eid ul Azha 🌙💖
+</p>
+
+<div class="flex gap-4 flex-wrap justify-center">
+
+<button
+onclick="location.reload()"
+class="px-8 py-4 rounded-2xl bg-slate-800 hover:bg-slate-700 font-bold">
+Restart
+</button>
+
+<button
+onclick="confettiEffect()"
+class="glow-btn px-8 py-4 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-600 font-bold">
+Spark Confetti ❤
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* MUSIC AUTOPLAY FIX */
+document.addEventListener("click",()=>{
+    const music=document.getElementById("bg-music");
+    music.play();
+},{once:true});
+
+/* STEP SYSTEM */
+function nextStep(step){
+
+    document.querySelectorAll(".step").forEach(s=>{
+        s.classList.remove("active");
+    });
+
+    document.getElementById("step"+step).classList.add("active");
+
+    const name=document.getElementById("username").value || "Friend";
+
+    document.getElementById("display-name").innerText=name;
+
+    if(step===3){
+        startTypeWriter();
+    }
+
+}
+
+/* TYPEWRITER */
+const message="Wishing you a blessed Eid ul Azha from Sanan ❤";
+
+let i=0;
+
+function startTypeWriter(){
+
+    const el=document.getElementById("typewriter");
+
+    el.innerHTML="";
+
+    i=0;
+
+    const typing=setInterval(()=>{
+
+        if(i<message.length){
+
+            el.innerHTML+=message.charAt(i);
+
+            i++;
+
+        }else{
+
+            clearInterval(typing);
+
+        }
+
+    },80);
+
+}
+
+/* CONFETTI */
+function confettiEffect(){
+
+    for(let i=0;i<120;i++){
+
+        const conf=document.createElement("div");
+
+        conf.style.position="fixed";
+        conf.style.left=Math.random()*100+"vw";
+        conf.style.top="-10px";
+        conf.style.width="10px";
+        conf.style.height="10px";
+        conf.style.borderRadius="50%";
+        conf.style.background=`hsl(${Math.random()*360},100%,70%)`;
+        conf.style.zIndex="9999";
+
+        document.body.appendChild(conf);
+
+        let y=0;
+
+        const fall=setInterval(()=>{
+
+            y+=5;
+
+            conf.style.top=y+"px";
+
+            conf.style.transform=`translateX(${Math.sin(y/30)*20}px)`;
+
+            if(y>window.innerHeight){
+
+                clearInterval(fall);
+
+                conf.remove();
+
+            }
+
+        },20);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
